@@ -24,6 +24,30 @@
           "value": "这个问题考察两个不同的斐波那契初值对在模数遍历所有奇素数时，能否给出相同的勒让德符号计数差值集合。"
         }
       },
+      "review": {
+        "boundary_cases": "Both seeds may be negative and either coordinate may be zero. Index zero occurs in every positive period. The seeds may both vanish modulo a prime, yielding least period one, and the zero sign class is still subtracted.",
+        "correspondence": {
+          "conclusion": "The existential proposition requires that the two ordered seed pairs have equal complete Pisano sets under the source definitions.",
+          "correspondence": "The frozen English statement and Chinese translation in the publication request use the same domains and sign formula as the paper. Natural indices encode the nonnegative range, ZMod equality expresses congruence, and the three cardinalities are individually cast to integers.",
+          "definitions": "The integer recurrence determines the scalar periods modulo p. The least positive period bounds the three Legendre index classes, whose cardinalities define an integer balance and its range over all odd primes.",
+          "hypotheses": "The target quantifies four integers and requires two distinct ordered pairs, both different from (0,0). The prime predicate and p ≠ 2 specify exactly the moduli used for chi.",
+          "reviewer": "site-review-8K8PC0ur6eMYsZP0FnxfzI_IyBVMo8JW_jbYR_PsRFI",
+          "scope": "The source question concerns equality of the complete balance ranges. Questions 5.4 and 5.5 concern equality of individual prime fibers and their bounded truncations, respectively.",
+          "source_statement": "Jason D. Andoyo, arXiv:2601.10561v1, §5, p. 23, Question 5.3 and the preceding paragraph. The recurrence is on p. 1, and the period and Pisano set are in Definitions 2.6 and 2.7 on p. 6."
+        },
+        "dependencies": "The target uses Mathlib's natural infimum, finite ranges, Legendre symbol and modular arithmetic. The proof adapter imports the cited TrureTuring module at its fixed revision and derives exactly wishpool_target_prop.",
+        "domains": "The seeds and attainable balances are integers. The indices, periods and moduli are natural numbers, with the moduli restricted to odd primes in the set definitions.",
+        "evidence": {
+          "audit_sha256": "858b233bd36535ce9ce79861fe4ef1e4b89ac4ddebf885618efc0aa6cef50ad4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ba510da58ef7c1d1a02578b3b82a7ac172d233de2c8ffd19b158b02f8bfe07c5"
+        },
+        "nonvacuity": "The invertible pair recurrence has a positive return on every finite modular state space used in the target. For (0,1) and (1,1) the period exists at each odd prime and the two admissible pairs give equal balances by cyclic shift.",
+        "preparer": "site-publication-8370f006e5da712d01c92b59235f15d4b9de0901",
+        "reviewer": "site-review-8K8PC0ur6eMYsZP0FnxfzI_IyBVMo8JW_jbYR_PsRFI",
+        "source_sha256": "bdd0fb2498c47fc301beb3b5b80a9928e4973de14449f09d798698c18dea94f8",
+        "target_digest": "82276019cee5dc4421229f67ad7af5eeedc361608c38443af92cd6850da69bea"
+      },
       "source": {
         "authors": [
           "Jason D. Andoyo"
@@ -34,7 +58,7 @@
         "revision": "8370f006e5da712d01c92b59235f15d4b9de0901",
         "sha256": "bdd0fb2498c47fc301beb3b5b80a9928e4973de14449f09d798698c18dea94f8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "82276019cee5dc4421229f67ad7af5eeedc361608c38443af92cd6850da69bea"
     }
   }
