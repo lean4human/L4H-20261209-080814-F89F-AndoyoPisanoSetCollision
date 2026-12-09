@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both index zero and index one are explicit, and signed integer seeds are permitted throughout the recursion.",
+      "clause": "integer-recurrence",
+      "conclusion": "The equations determine the whole integer sequence by induction from the two initial values.",
+      "definitions": "The first two equations are F a b 0 = a and F a b 1 = b. The remaining equation adds the two preceding integer terms.",
+      "dependencies": "Sections 1 and 2 specify the initial values and recurrence. Lean uses natural-number recursion with integer addition.",
+      "hypotheses": "The two seeds are integers. The paper's standing nonzero-pair condition is retained when the recurrence is applied to the existential question.",
+      "nonvacuity": "The equations apply to the standard seeds (0,1) and the shifted seeds (1,1), both of which satisfy the paper's seed condition.",
+      "quantifiers": "The recurrence takes arbitrary integer seeds a,b and is specified at every natural index, matching the paper's n ≥ 2 recurrence after reindexing.",
+      "scope_and_credit": "Jason D. Andoyo specifies the recurrence in Section 1, p. 1, and uses it for the definition of the Pisano period in Definition 2.6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is tested and period zero is excluded. If both seeds vanish modulo an odd prime, every term vanishes and the least positive period is one.",
+      "clause": "least-positive-period",
+      "conclusion": "The chosen period satisfies every scalar congruence and is at most each positive t satisfying those congruences.",
+      "definitions": "Equality of the integer casts in ZMod p expresses scalar congruence modulo p. The natural infimum of the positive-period set is its least element when it is nonempty.",
+      "dependencies": "This clause uses the preceding recurrence, congruence in ZMod p and the least-element property of the natural infimum on a nonempty set.",
+      "hypotheses": "Definition 2.6 treats positive moduli and Definition 2.7 uses odd primes. The application in chi supplies primality and p ≠ 2.",
+      "nonvacuity": "The transition (x,y) ↦ (y,x+y) permutes the finite space (ZMod p)² by the inverse (u,v) ↦ (v−u,u). A positive return gives a scalar period at every index.",
+      "quantifiers": "For fixed p,a,b, each candidate period is a positive natural t tested at all natural indices n, and pi selects the least such t.",
+      "scope_and_credit": "Andoyo's Definition 2.6, p. 6, attributes the scalar period to reference [8]. Question 5.3 uses it at the odd-prime moduli in Definition 2.7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is included and index pi is excluded. Equal residues at different indices each contribute to the appropriate cardinality.",
+      "clause": "legendre-index-counts",
+      "conclusion": "The three calls at signs 1, −1 and 0 give the cardinalities of the source's three Legendre index sets.",
+      "definitions": "Finset.range pi contains exactly the nonnegative indices below pi. Filtering by legendreSym equality and taking card gives the stated index cardinality.",
+      "dependencies": "The count uses the recurrence and least scalar period, Mathlib's legendreSym and the finite range and filter operations.",
+      "hypotheses": "The prime argument provides Fact p.Prime for Mathlib's Legendre symbol, and chi restricts all uses in the target to p ≠ 2.",
+      "nonvacuity": "For seeds (0,1) and p = 3 the paper's Table 1 gives a period of eight, with 3, 3 and 2 indices of signs 1, −1 and 0.",
+      "quantifiers": "For each fixed odd prime and seed pair, each index in the range from zero through pi−1 is tested separately for each of the three signs.",
+      "scope_and_credit": "The index classes come from Andoyo's Definition 2.7, p. 6. Table 1 on p. 7 illustrates the multiplicities used by these counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero class is subtracted and the integer result may be negative. When both seeds vanish modulo p, the period-one balance is −1.",
+      "clause": "integer-balance",
+      "conclusion": "The balance is exactly |Λ₁| − |Λ₋₁| − |Λ₀|, the integer k used in the definition of a k-PL prime.",
+      "definitions": "K casts each natural cardinality to ℤ and subtracts the negative-sign and zero-sign counts from the positive-sign count.",
+      "dependencies": "This formula uses the three finite index counts and integer subtraction after casting each individual natural count.",
+      "hypotheses": "The three inputs are counts from the same pair and modulus over the complete least scalar period.",
+      "nonvacuity": "The worked p = 3 example for seeds (0,1) yields 3 − 3 − 2 = −2, exercising both explicit subtraction of the zero class and a negative result.",
+      "quantifiers": "For any seed pair and any odd-prime modulus in chi, the three sign counts determine one integer balance at that modulus.",
+      "scope_and_credit": "The balance is Andoyo's Definition 2.7, p. 6, with the negative example established in Table 1 and its explanation on p. 7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The modulus two is excluded, while the integer range includes zero and negative balances when attained.",
+      "clause": "complete-pisano-set",
+      "conclusion": "The resulting set contains every attained integer balance, with set membership independent of how many moduli yield that balance.",
+      "definitions": "The set-builder for chi expresses the range of the integer balance over the domain of all odd primes.",
+      "dependencies": "The definition depends on the balance, the natural-number prime predicate and the equivalence between odd primality and primality with p ≠ 2.",
+      "hypotheses": "Primality together with p ≠ 2 is equivalent to odd primality among naturals. No bound on p occurs in the set-builder.",
+      "nonvacuity": "The odd prime three provides an element of chi for every pair, since each pair has a positive period modulo three and a well-defined balance there.",
+      "quantifiers": "For every integer k, membership in the set means there exists some prime p with p ≠ 2 whose balance is k.",
+      "scope_and_credit": "Andoyo defines chi in Definition 2.7, p. 6. The later full prime fibers and their finite cutoffs concern separate questions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero coordinate is allowed in a nonzero pair. Distinct ordered pairs differ in at least one coordinate, and the coordinates may have either sign.",
+      "clause": "distinct-nonzero-seed-collision",
+      "conclusion": "The affirmative proposition is equality of both sets for some admissible pairs. Set equality expresses mutual membership over the complete integer ranges.",
+      "definitions": "Lean encodes each ordered seed pair as a product of integers and uses equality of the two full sets chi.",
+      "dependencies": "The target uses the complete set definitions. The separate proof adapter rewrites those definitions to the corresponding definitions in the fixed TrureTuring theorem.",
+      "hypotheses": "The conjunction requires the ordered pairs to differ and each ordered pair to differ from (0,0), exactly as in the paragraph before Question 5.3.",
+      "nonvacuity": "The pairs (0,1) and (1,1) satisfy all three inequalities. A one-index cyclic shift preserves all three counts at each odd prime and gives the required equality.",
+      "quantifiers": "All four integer coordinates are existentially quantified together. This matches 'Are there values' in Question 5.3 under its preceding seed restrictions.",
+      "scope_and_credit": "Jason D. Andoyo poses Question 5.3 on p. 23. The later affirmative proof is TrureTuring's D5.S3.Arith.AndoyoPisanoSetCollision.result at 837f9c718ae0607cf45876459311ba4677717d22.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ba510da58ef7c1d1a02578b3b82a7ac172d233de2c8ffd19b158b02f8bfe07c5",
+  "repository": "lean4human/L4H-20261209-080814-F89F-AndoyoPisanoSetCollision",
+  "reviewer_operation": "site-review-8K8PC0ur6eMYsZP0FnxfzI_IyBVMo8JW_jbYR_PsRFI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete seed conditions come from the paragraph immediately before Question 5.3 on p. 23. The existential question is frozen in its affirmative direction, with equality of the two full Pisano sets. The recurrence on p. 1 and Definitions 2.6–2.7 on p. 6 supply every substantive definition, including the least positive period at all nonnegative indices, the zero Legendre class and the range over all odd primes. The frozen README and Lean target cover these clauses, and the later proof supplies witnesses for the same proposition.",
+  "source_digest": "bdd0fb2498c47fc301beb3b5b80a9928e4973de14449f09d798698c18dea94f8",
+  "target_id": "proposition"
+}

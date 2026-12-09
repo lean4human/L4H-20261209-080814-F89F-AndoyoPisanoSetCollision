@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For integer seeds \\(a,b\\), define \\(F_0=a\\), \\(F_1=b\\), and \\(F_{n+2}=F_{n+1}+F_n\\) for \\(n\\ge0\\).",
+      "id": "integer-recurrence",
+      "lean_fragment": "def AndoyoPisano.F (a b : ℤ) : ℕ → ℤ\n  | 0 => a\n  | 1 => b\n  | n + 2 => F a b (n + 1) + F a b n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each odd prime \\(p\\), let \\(\\pi_p(a,b)\\) be the least positive integer \\(t\\) such that \\(F_{n+t}\\equiv F_n\\pmod p\\) for every \\(n\\ge0\\).",
+      "id": "least-positive-period",
+      "lean_fragment": "def AndoyoPisano.ScalarPeriod (p : ℕ) (a b : ℤ) (t : ℕ) : Prop :=\n  0 < t ∧ ∀ n : ℕ, (F a b (n + t) : ZMod p) = (F a b n : ZMod p)\n\n/-- The least positive scalar period modulo `p`. -/\nnoncomputable def AndoyoPisano.pi (p : ℕ) (a b : ℤ) : ℕ :=\n  sInf {t | ScalarPeriod p a b t}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For \\(j\\in\\{-1,0,1\\}\\), let\n\\[\n\\Lambda_j^p(a,b)=\\left\\{n\\in\\mathbb Z:0\\le n<\\pi_p(a,b),\\ \\left(\\frac{F_n}{p}\\right)=j\\right\\},\n\\]\nwhere \\(\\left(\\frac{F_n}{p}\\right)\\) is the Legendre symbol.",
+      "id": "legendre-index-counts",
+      "lean_fragment": "noncomputable def AndoyoPisano.signCount (p : ℕ) (hp : p.Prime) (a b s : ℤ) : ℕ := by\n  classical\n  letI : Fact p.Prime := ⟨hp⟩\n  exact ((Finset.range (pi p a b)).filter fun n => legendreSym p (F a b n) = s).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the integer\n\\[\nK_p(a,b)=|\\Lambda_1^p(a,b)|-|\\Lambda_{-1}^p(a,b)|-|\\Lambda_0^p(a,b)|\n\\]",
+      "id": "integer-balance",
+      "lean_fragment": "noncomputable def AndoyoPisano.K (p : ℕ) (hp : p.Prime) (a b : ℤ) : ℤ :=\n  (signCount p hp a b 1 : ℤ) - (signCount p hp a b (-1) : ℤ) -\n    (signCount p hp a b 0 : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and the Pisano set \\(\\chi(a,b)=\\{K_p(a,b):p\\text{ is an odd prime}\\}\\).",
+      "id": "complete-pisano-set",
+      "lean_fragment": "def AndoyoPisano.chi (a b : ℤ) : Set ℤ :=\n  {k | ∃ (p : ℕ) (hp : p.Prime), p ≠ 2 ∧ K p hp a b = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do there exist two distinct ordered pairs \\((a_1,b_1),(a_2,b_2)\\in\\mathbb Z^2\\), each different from \\((0,0)\\), such that \\(\\chi(a_1,b_1)=\\chi(a_2,b_2)\\)?",
+      "id": "distinct-nonzero-seed-collision",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ a₁ b₁ a₂ b₂ : ℤ,\n    (a₁, b₁) ≠ (a₂, b₂) ∧ (a₁, b₁) ≠ (0, 0) ∧ (a₂, b₂) ≠ (0, 0) ∧\n      AndoyoPisano.chi a₁ b₁ = AndoyoPisano.chi a₂ b₂",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8370f006e5da712d01c92b59235f15d4b9de0901",
+  "reading": {
+    "en": {
+      "contribution": "The formal target states the full existence question with the least positive scalar period, three Legendre index counts and integer balances over all odd primes.",
+      "credit": "Jason D. Andoyo posed Question 5.3 in arXiv:2601.10561v1, p. 23. TrureTuring provides the later affirmative proof with initial pairs (0,1) and (1,1).",
+      "motivation": "Andoyo asks whether the complete set of Legendre count differences across odd primes can coincide for two different Fibonacci initial pairs.",
+      "statement": "For integer seeds \\(a,b\\), define \\(F_0=a\\), \\(F_1=b\\), and \\(F_{n+2}=F_{n+1}+F_n\\) for \\(n\\ge0\\). For each odd prime \\(p\\), let \\(\\pi_p(a,b)\\) be the least positive integer \\(t\\) such that \\(F_{n+t}\\equiv F_n\\pmod p\\) for every \\(n\\ge0\\).\n\nFor \\(j\\in\\{-1,0,1\\}\\), let\n\\[\n\\Lambda_j^p(a,b)=\\left\\{n\\in\\mathbb Z:0\\le n<\\pi_p(a,b),\\ \\left(\\frac{F_n}{p}\\right)=j\\right\\},\n\\]\nwhere \\(\\left(\\frac{F_n}{p}\\right)\\) is the Legendre symbol. Define the integer\n\\[\nK_p(a,b)=|\\Lambda_1^p(a,b)|-|\\Lambda_{-1}^p(a,b)|-|\\Lambda_0^p(a,b)|\n\\]\nand the Pisano set \\(\\chi(a,b)=\\{K_p(a,b):p\\text{ is an odd prime}\\}\\).\n\nDo there exist two distinct ordered pairs \\((a_1,b_1),(a_2,b_2)\\in\\mathbb Z^2\\), each different from \\((0,0)\\), such that \\(\\chi(a_1,b_1)=\\chi(a_2,b_2)\\)?",
+      "title": "Andoyo’s Question 5.3 on Equality of Pisano Sets"
+    },
+    "zh": {
+      "contribution": "形式化目标保留最小正标量周期、三类勒让德符号的下标计数及整数差值，并陈述所有奇素数上的完整集合相等的存在命题。",
+      "credit": "Jason D. Andoyo 在 arXiv:2601.10561v1 第 23 页提出问题 5.3。TrureTuring 随后以初值对 (0,1) 和 (1,1) 给出肯定解答。",
+      "motivation": "Andoyo 询问两个不同的斐波那契初值对在遍历所有奇素数时，能否得到相同的勒让德符号计数差值集合。",
+      "statement": "给定整数初值 \\(a,b\\)，定义 \\(F_0=a\\)、\\(F_1=b\\)，以及对所有 \\(n\\ge0\\) 成立的递推式 \\(F_{n+2}=F_{n+1}+F_n\\)。对每个奇素数 \\(p\\)，令 \\(\\pi_p(a,b)\\) 为使所有 \\(n\\ge0\\) 均满足 \\(F_{n+t}\\equiv F_n\\pmod p\\) 的最小正整数 \\(t\\)。\n\n对 \\(j\\in\\{-1,0,1\\}\\)，令\n\\[\n\\Lambda_j^p(a,b)=\\left\\{n\\in\\mathbb Z:0\\le n<\\pi_p(a,b),\\ \\left(\\frac{F_n}{p}\\right)=j\\right\\},\n\\]\n其中 \\(\\left(\\frac{F_n}{p}\\right)\\) 为勒让德符号。定义整数\n\\[\nK_p(a,b)=|\\Lambda_1^p(a,b)|-|\\Lambda_{-1}^p(a,b)|-|\\Lambda_0^p(a,b)|\n\\]\n并记皮萨诺集合为 \\(\\chi(a,b)=\\{K_p(a,b):p\\text{ 为奇素数}\\}\\)。\n\n是否存在两个不同的整数有序对 \\((a_1,b_1),(a_2,b_2)\\in\\mathbb Z^2\\)，且二者均异于 \\((0,0)\\)，使得 \\(\\chi(a_1,b_1)=\\chi(a_2,b_2)\\)？",
+      "title": "Andoyo 问题 5.3：皮萨诺集合相等"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-080814-F89F-AndoyoPisanoSetCollision",
+  "review_scope": {
+    "boundary_cases": "Both seeds may be negative and either coordinate may be zero. Index zero occurs in every positive period. The seeds may both vanish modulo a prime, yielding least period one, and the zero sign class is still subtracted.",
+    "correspondence": {
+      "conclusion": "The existential proposition requires that the two ordered seed pairs have equal complete Pisano sets under the source definitions.",
+      "correspondence": "The frozen English statement and Chinese translation in the publication request use the same domains and sign formula as the paper. Natural indices encode the nonnegative range, ZMod equality expresses congruence, and the three cardinalities are individually cast to integers.",
+      "definitions": "The integer recurrence determines the scalar periods modulo p. The least positive period bounds the three Legendre index classes, whose cardinalities define an integer balance and its range over all odd primes.",
+      "hypotheses": "The target quantifies four integers and requires two distinct ordered pairs, both different from (0,0). The prime predicate and p ≠ 2 specify exactly the moduli used for chi.",
+      "reviewer": "site-review-8K8PC0ur6eMYsZP0FnxfzI_IyBVMo8JW_jbYR_PsRFI",
+      "scope": "The source question concerns equality of the complete balance ranges. Questions 5.4 and 5.5 concern equality of individual prime fibers and their bounded truncations, respectively.",
+      "source_statement": "Jason D. Andoyo, arXiv:2601.10561v1, §5, p. 23, Question 5.3 and the preceding paragraph. The recurrence is on p. 1, and the period and Pisano set are in Definitions 2.6 and 2.7 on p. 6."
+    },
+    "dependencies": "The target uses Mathlib's natural infimum, finite ranges, Legendre symbol and modular arithmetic. The proof adapter imports the cited TrureTuring module at its fixed revision and derives exactly wishpool_target_prop.",
+    "domains": "The seeds and attainable balances are integers. The indices, periods and moduli are natural numbers, with the moduli restricted to odd primes in the set definitions.",
+    "nonvacuity": "The invertible pair recurrence has a positive return on every finite modular state space used in the target. For (0,1) and (1,1) the period exists at each odd prime and the two admissible pairs give equal balances by cyclic shift.",
+    "preparer": "site-publication-8370f006e5da712d01c92b59235f15d4b9de0901",
+    "reviewer": "site-review-8K8PC0ur6eMYsZP0FnxfzI_IyBVMo8JW_jbYR_PsRFI",
+    "source_sha256": "bdd0fb2498c47fc301beb3b5b80a9928e4973de14449f09d798698c18dea94f8",
+    "target_digest": "82276019cee5dc4421229f67ad7af5eeedc361608c38443af92cd6850da69bea"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jason D. Andoyo"
+    ],
+    "locator": "arXiv:2601.10561v1, §5, p. 23, Question 5.3, with the seed restrictions in the preceding paragraph.",
+    "path": "README.md",
+    "prior_credit": "Jason D. Andoyo posed Question 5.3. The cited TrureTuring theorem proves it with seeds (0,1) and (1,1) by comparing each Legendre count across a one-step shift of the least period.",
+    "revision": "8370f006e5da712d01c92b59235f15d4b9de0901",
+    "sha256": "bdd0fb2498c47fc301beb3b5b80a9928e4973de14449f09d798698c18dea94f8"
+  },
+  "source_digest": "bdd0fb2498c47fc301beb3b5b80a9928e4973de14449f09d798698c18dea94f8",
+  "sources": {
+    "README.md": {
+      "sha256": "bdd0fb2498c47fc301beb3b5b80a9928e4973de14449f09d798698c18dea94f8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Range\nimport Mathlib.NumberTheory.LegendreSymbol.Basic\nimport Mathlib.Order.Lattice.Nat\n\n/-- The integer Fibonacci recurrence with initial terms `a` and `b`. -/\ndef AndoyoPisano.F (a b : ℤ) : ℕ → ℤ\n  | 0 => a\n  | 1 => b\n  | n + 2 => F a b (n + 1) + F a b n\n\n/-- A positive scalar period modulo `p` starting at index zero. -/\ndef AndoyoPisano.ScalarPeriod (p : ℕ) (a b : ℤ) (t : ℕ) : Prop :=\n  0 < t ∧ ∀ n : ℕ, (F a b (n + t) : ZMod p) = (F a b n : ZMod p)\n\n/-- The least positive scalar period modulo `p`. -/\nnoncomputable def AndoyoPisano.pi (p : ℕ) (a b : ℤ) : ℕ :=\n  sInf {t | ScalarPeriod p a b t}\n\n/-- Count the indices in the least period whose Legendre symbol is `s`. -/\nnoncomputable def AndoyoPisano.signCount (p : ℕ) (hp : p.Prime) (a b s : ℤ) : ℕ := by\n  classical\n  letI : Fact p.Prime := ⟨hp⟩\n  exact ((Finset.range (pi p a b)).filter fun n => legendreSym p (F a b n) = s).card\n\n/-- The Legendre count difference in the integers, including the zero class. -/\nnoncomputable def AndoyoPisano.K (p : ℕ) (hp : p.Prime) (a b : ℤ) : ℤ :=\n  (signCount p hp a b 1 : ℤ) - (signCount p hp a b (-1) : ℤ) -\n    (signCount p hp a b 0 : ℤ)\n\n/-- The set of all Legendre count differences attained at odd primes. -/\ndef AndoyoPisano.chi (a b : ℤ) : Set ℤ :=\n  {k | ∃ (p : ℕ) (hp : p.Prime), p ≠ 2 ∧ K p hp a b = k}\n\n/-- Andoyo, arXiv:2601.10561v1, Question 5.3. -/\ndef wishpool_target_prop : Prop :=\n  ∃ a₁ b₁ a₂ b₂ : ℤ,\n    (a₁, b₁) ≠ (a₂, b₂) ∧ (a₁, b₁) ≠ (0, 0) ∧ (a₂, b₂) ≠ (0, 0) ∧\n      AndoyoPisano.chi a₁ b₁ = AndoyoPisano.chi a₂ b₂\n",
+    "state": "preparing",
+    "target_digest": "82276019cee5dc4421229f67ad7af5eeedc361608c38443af92cd6850da69bea"
+  },
+  "target_id": "proposition"
+}
