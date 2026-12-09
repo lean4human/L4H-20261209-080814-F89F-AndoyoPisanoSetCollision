@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-080814-F89F-AndoyoPisanoSetCollision",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For integer seeds \\(a,b\\), define \\(F_0=a\\), \\(F_1=b\\), and \\(F_{n+2}=F_{n+1}+F_n\\) for \\(n\\ge0\\). For each odd prime \\(p\\), let \\(\\pi_p(a,b)\\) be the least positive integer \\(t\\) such that \\(F_{n+t}\\equiv F_n\\pmod p\\) for every \\(n\\ge0\\).\n\nFor \\(j\\in\\{-1,0,1\\}\\), let\n\\[\n\\Lambda_j^p(a,b)=\\left\\{n\\in\\mathbb Z:0\\le n<\\pi_p(a,b),\\ \\left(\\frac{F_n}{p}\\right)=j\\right\\},\n\\]\nwhere \\(\\left(\\frac{F_n}{p}\\right)\\) is the Legendre symbol. Define the integer\n\\[\nK_p(a,b)=|\\Lambda_1^p(a,b)|-|\\Lambda_{-1}^p(a,b)|-|\\Lambda_0^p(a,b)|\n\\]\nand the Pisano set \\(\\chi(a,b)=\\{K_p(a,b):p\\text{ is an odd prime}\\}\\).\n\nDo there exist two distinct ordered pairs \\((a_1,b_1),(a_2,b_2)\\in\\mathbb Z^2\\), each different from \\((0,0)\\), such that \\(\\chi(a_1,b_1)=\\chi(a_2,b_2)\\)?",
+          "title": "Andoyo’s Question 5.3 on Equality of Pisano Sets",
+          "value": "The question asks whether two different Fibonacci seed pairs can give the same set of Legendre count differences when the modulus ranges over all odd primes."
+        },
+        "zh": {
+          "statement": "给定整数初值 \\(a,b\\)，定义 \\(F_0=a\\)、\\(F_1=b\\)，以及对所有 \\(n\\ge0\\) 成立的递推式 \\(F_{n+2}=F_{n+1}+F_n\\)。对每个奇素数 \\(p\\)，令 \\(\\pi_p(a,b)\\) 为使所有 \\(n\\ge0\\) 均满足 \\(F_{n+t}\\equiv F_n\\pmod p\\) 的最小正整数 \\(t\\)。\n\n对 \\(j\\in\\{-1,0,1\\}\\)，令\n\\[\n\\Lambda_j^p(a,b)=\\left\\{n\\in\\mathbb Z:0\\le n<\\pi_p(a,b),\\ \\left(\\frac{F_n}{p}\\right)=j\\right\\},\n\\]\n其中 \\(\\left(\\frac{F_n}{p}\\right)\\) 为勒让德符号。定义整数\n\\[\nK_p(a,b)=|\\Lambda_1^p(a,b)|-|\\Lambda_{-1}^p(a,b)|-|\\Lambda_0^p(a,b)|\n\\]\n并记皮萨诺集合为 \\(\\chi(a,b)=\\{K_p(a,b):p\\text{ 为奇素数}\\}\\)。\n\n是否存在两个不同的整数有序对 \\((a_1,b_1),(a_2,b_2)\\in\\mathbb Z^2\\)，且二者均异于 \\((0,0)\\)，使得 \\(\\chi(a_1,b_1)=\\chi(a_2,b_2)\\)？",
+          "title": "Andoyo 问题 5.3：皮萨诺集合相等",
+          "value": "这个问题考察两个不同的斐波那契初值对在模数遍历所有奇素数时，能否给出相同的勒让德符号计数差值集合。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jason D. Andoyo"
+        ],
+        "locator": "arXiv:2601.10561v1, §5, p. 23, Question 5.3, with the seed restrictions in the preceding paragraph.",
+        "path": "README.md",
+        "prior_credit": "Jason D. Andoyo posed Question 5.3. The cited TrureTuring theorem proves it with seeds (0,1) and (1,1) by comparing each Legendre count across a one-step shift of the least period.",
+        "revision": "8370f006e5da712d01c92b59235f15d4b9de0901",
+        "sha256": "bdd0fb2498c47fc301beb3b5b80a9928e4973de14449f09d798698c18dea94f8"
+      },
+      "state": "preparing",
+      "target_digest": "82276019cee5dc4421229f67ad7af5eeedc361608c38443af92cd6850da69bea"
+    }
+  }
 }
